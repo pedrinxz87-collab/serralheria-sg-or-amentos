@@ -2,82 +2,263 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090a0c">
-<title>SERRALHERIA SG — ORÇAMENTOS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151a1f">
+<title>Serralheria SG | Orçamento</title>
 <style>
-:root{--bg:#090a0c;--panel:#111317;--panel2:#171a20;--gold:#e8b84c;--gold2:#f6d887;--muted:#a4a8b0;--line:rgba(232,184,76,.2);--white:#f5f5f2;--green:#32c982}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#29200e 0,transparent 36%),radial-gradient(ellipse at 100% 30%,#17191d 0,transparent 42%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-.wrap{max-width:1050px;margin:auto;padding:24px 16px 60px}.top{display:flex;align-items:center;gap:14px;margin:8px 0 30px}.logo{width:58px;height:58px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:25px;font-weight:900;letter-spacing:-2px;box-shadow:0 0 24px #e8b84c25}.brand small{color:var(--gold);letter-spacing:3px;font-weight:800;font-size:10px}.brand h1{font-size:19px;margin:1px 0 0;letter-spacing:1px}.hero{margin-bottom:24px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h2{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:9px 0 10px;max-width:720px}.hero p{color:var(--muted);margin:0;max-width:680px}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.card{background:linear-gradient(145deg,#17191eeb,#101216f5);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 45px #0006;backdrop-filter:blur(14px)}.card h3{font-size:17px;margin:0 0 17px}.section{margin-top:23px;padding-top:20px;border-top:1px solid #ffffff12}.section:first-of-type{margin-top:0;padding-top:0;border:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field.full{grid-column:1/-1}label{font-size:12px;color:#d8d9dc;font-weight:650}input,textarea,select{width:100%;background:#0b0d10;border:1px solid #30343c;color:var(--white);border-radius:11px;padding:13px 12px;font:inherit;outline:none;min-width:0}input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e8b84c18}textarea{min-height:88px;resize:vertical}.hint{font-size:11px;color:var(--muted);margin-top:-3px}.btn{border:0;border-radius:12px;padding:14px 17px;font:800 13px inherit;cursor:pointer;transition:.2s}.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130a}.secondary{background:#252932;color:#fff;border:1px solid #414650}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.result{position:sticky;top:15px;align-self:start}.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{font-size:10px;color:var(--gold);border:1px solid var(--line);padding:5px 9px;border-radius:99px;letter-spacing:1px}.pricebox{margin:17px 0;padding:22px 16px;text-align:center;border:1px solid #e8b84c50;border-radius:16px;background:radial-gradient(ellipse at center,#6e511b35,transparent 75%),#0c0e11}.pricebox small{color:var(--muted);display:block}.price{font-size:clamp(32px,6vw,44px);font-weight:900;color:var(--gold2);letter-spacing:-1px;margin:5px 0}.breakdown{display:grid;gap:11px;margin:18px 0}.line{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}.line strong{color:#eee;font-variant-numeric:tabular-nums}.line.total{border-top:1px solid #ffffff18;padding-top:12px;color:#fff;font-weight:800}.line.total strong{color:var(--gold2)}.notice{font-size:11px;color:var(--muted);background:#ffffff08;border-radius:10px;padding:11px;margin:15px 0}.fullbtn{width:100%;margin-top:9px}.footer{text-align:center;color:#737780;font-size:11px;margin:25px 0 0}.toast{display:none;color:var(--green);font-size:12px;margin-top:9px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.result{position:static;grid-row:1}.card{padding:18px}.top{margin-bottom:22px}.grid{grid-template-columns:1fr 1fr}}
-@media(max-width:430px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions .btn{width:100%}}
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap');
+:root{--gold:#f2b705;--gold2:#ffd84d;--dark:#151a1f;--panel:#20272d;--panel2:#252e35;--line:#39434b;--text:#f4f6f7;--muted:#aab4bb;--green:#79d6a0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#101519;color:var(--text);font:16px Barlow,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;z-index:20;top:0;left:0;height:4px;width:var(--progress,0%);background:linear-gradient(90deg,var(--gold),#fff0a8);box-shadow:0 0 14px #f2b70588}
+.bg-glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 5%,#f2b70516,transparent 38%),radial-gradient(ellipse at 90% 55%,#4c65731b,transparent 38%),#101519}
+header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#20282f,#12171b 70%);border-bottom:5px solid var(--gold);padding:38px 20px 32px}
+header:before,header:after{content:"";position:absolute;z-index:-1;border:1px solid #f2b70535;transform:rotate(35deg);animation:float 9s ease-in-out infinite}
+header:before{width:240px;height:240px;right:-60px;top:-130px}
+header:after{width:150px;height:150px;right:80px;top:-110px;animation-delay:-3s}
+.head-inner{max-width:760px;margin:auto;animation:heroIn .8s both}
+.brandline{display:flex;align-items:center;gap:12px}
+.mark{width:48px;height:48px;display:grid;place-items:center;border:2px solid var(--gold);border-radius:50%;font:800 22px "Barlow Condensed";color:var(--gold);box-shadow:0 0 22px #f2b70522}
+.kicker{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:800;text-transform:uppercase}
+h1,h2,.total,.price{font-family:"Barlow Condensed",sans-serif}
+h1{font-size:clamp(38px,8vw,58px);line-height:.95;margin:13px 0 8px;letter-spacing:.3px}
+header p{color:#c1cbd1;line-height:1.55;max-width:580px;margin:0;font-size:16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:11px;color:#f4e2a1;border:1px solid #f2b70555;background:#f2b70512;padding:7px 10px;border-radius:30px}
+main{max-width:760px;margin:auto;padding:18px 14px 45px}
+section{position:relative;background:linear-gradient(145deg,#222a30,#1b2228);border:1px solid #303a42;border-radius:15px;margin:16px 0;padding:20px;box-shadow:0 12px 35px #0003;overflow:hidden;animation:rise .65s both}
+section:before{content:"";position:absolute;left:0;top:0;width:75px;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+section:nth-of-type(2){animation-delay:.08s}section:nth-of-type(3){animation-delay:.16s}
+.section-head{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.step{width:31px;height:31px;flex:none;display:grid;place-items:center;border-radius:9px;background:#f2b7051c;border:1px solid #f2b70570;color:var(--gold);font-weight:800}
+h2{font-size:24px;margin:0;letter-spacing:.3px}
+label{display:block;font-weight:700;font-size:13px;color:#e9edf0;margin:13px 0 6px}
+input,select,textarea{width:100%;min-width:0;padding:13px 12px;border:1px solid #3b464e;border-radius:8px;background:#141a1f;color:#f5f7f8;font:500 15px Barlow,Arial;transition:border .2s,box-shadow .2s,transform .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #f2b70520}
+input::placeholder,textarea::placeholder{color:#75818a}
+select{appearance:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.hint{font-size:12px;color:var(--muted);line-height:1.45;margin:6px 0 0}
+.checks{display:grid;grid-template-columns:1fr;gap:9px;margin-top:15px}
+.check{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid #39434b;border-radius:9px;background:#171e23;cursor:pointer;transition:.2s}
+.check:hover{border-color:#b88c16;transform:translateX(2px)}
+.check input{width:18px;height:18px;accent-color:var(--gold);margin:0;flex:none}
+.check span{font-size:14px;font-weight:600}
+.summary{background:linear-gradient(135deg,#252e35,#171d22);border:1px solid #4b5359}
+.summary:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #f2b70518;border-radius:50%;right:-85px;top:25px;box-shadow:0 0 0 18px #f2b70508,0 0 0 38px #f2b70505;pointer-events:none}
+#linhas{font-size:13px;color:#c1cbd1;line-height:1.8;position:relative;z-index:1}
+.totalrow{display:flex;align-items:end;justify-content:space-between;gap:12px;border-top:1px solid #3c464e;margin-top:15px;padding-top:15px;position:relative;z-index:1}
+.totalrow span{font-size:12px;color:#aeb9c0;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.total{font-size:clamp(34px,8vw,46px);font-weight:800;color:var(--gold);line-height:1;text-shadow:0 0 20px #f2b70520;transition:transform .2s}
+.total.bump{transform:scale(1.06)}
+.notice{font-size:12px;color:#aeb9c0;line-height:1.5;margin:12px 0 0;position:relative;z-index:1}
+button{width:100%;padding:15px 14px;border:0;border-radius:9px;background:linear-gradient(120deg,var(--gold),var(--gold2));color:#151a1f;font:800 16px Barlow,sans-serif;cursor:pointer;margin-top:12px;box-shadow:0 7px 20px #f2b70520;transition:transform .2s,filter .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 10px 25px #f2b70535}
+button:active{transform:scale(.985)}
+button.secondary{background:#303b43;color:#f3f5f6;border:1px solid #53616a;box-shadow:none}
+#err{font-size:13px;color:#ff9d91;font-weight:600;min-height:18px;margin:9px 0 0}
+
+.ai-panel{position:relative;z-index:1;margin-top:16px;padding:14px;border:1px solid #8a6b1d;border-radius:11px;background:linear-gradient(135deg,#29291f,#1a2024);box-shadow:inset 0 1px #ffffff08}
+.ai-head{display:flex;align-items:center;gap:10px}.ai-orb{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#f2b70520;border:1px solid #f2b70588;color:var(--gold);font-size:20px}
+.ai-head strong{display:block;color:#ffe08a;font-size:12px;letter-spacing:1px}.ai-head small{display:block;color:#aeb9c0;font-size:11px;margin-top:3px}
+.ai-status{margin-left:auto;font-size:9px;letter-spacing:1px;color:#9ce0b2;border:1px solid #4e8a62;padding:5px 7px;border-radius:20px}
+.ai-result{font-size:13px;color:#e4e9ec;line-height:1.6;margin-top:13px}.ai-result .recommended{margin:12px 0;padding:15px;border:1px solid #b88c16;border-radius:10px;background:linear-gradient(135deg,#171d20,#302b1b)}
+.ai-result .recommended small{display:block;color:#c8b777;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800}
+.ai-result .recommended strong{display:block;color:#ffd84d;font:800 clamp(28px,7vw,38px) "Barlow Condensed",sans-serif;margin-top:4px}
+.ai-foot,.ai-warning{font-size:11px;color:#aeb9c0;line-height:1.5;margin:10px 0 0}.ai-sources{margin-top:11px;border-top:1px solid #4b4b37;padding-top:9px;font-size:11px;color:#b9c3c9}.ai-sources summary{color:#f3d77e;font-weight:700;cursor:pointer}.ai-sources p{line-height:1.5}.ai-sources a{color:#f3d77e}
+footer{text-align:center;color:#77848c;font-size:12px;padding:12px 15px 30px}
+footer strong{color:#d9b64c}
+.hidden{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{translate:0 0;rotate:0deg}50%{translate:-12px 18px;rotate:8deg}}
+@media(max-width:480px){header{padding:30px 18px 25px}.grid{gap:8px}section{padding:17px}.totalrow{align-items:center}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top"><div class="logo">SG</div><div class="brand"><small>SERRALHERIA</small><h1>SG — ORÇAMENTOS</h1></div></header>
-<section class="hero"><div class="eyebrow">Central profissional de propostas</div><h2>Monte seu orçamento com clareza e agilidade.</h2><p>Informe os custos reais do serviço e gere um valor recomendado para apresentar ao cliente. Sem tabelas complicadas de medidas, metros ou unidades.</p></section>
-<div class="layout">
-<main class="card">
-<h3>Dados do orçamento</h3>
-<form id="quoteForm">
-<div class="section">
-<div class="grid">
-<div class="field"><label for="client">Nome do cliente</label><input id="client" placeholder="Nome completo"></div>
-<div class="field"><label for="phone">WhatsApp do cliente</label><input id="phone" inputmode="tel" placeholder="(21) 99999-9999"></div>
-<div class="field full"><label for="address">Endereço da obra</label><input id="address" placeholder="Rua, bairro e cidade"></div>
-<div class="field full"><label for="service">Tipo de serviço</label><select id="service"><option value="">Selecione o serviço</option><option>Portão de ferro</option><option>Grades e janelas</option><option>Estrutura metálica</option><option>Corrimão ou escada</option><option>Porta de aço</option><option>Cobertura ou telhado</option><option>Calhas e rufos</option><option>Solda ou reparo</option><option>Projeto sob medida</option><option>Outro serviço</option></select></div>
-<div class="field full"><label for="description">Descrição do que será feito</label><textarea id="description" placeholder="Descreva o serviço, acabamento, pintura, instalação e detalhes combinados..."></textarea></div>
-</div>
-</div>
-<div class="section"><h3>Custos do serviço</h3><div class="grid">
-<div class="field"><label for="materials">Materiais (R$)</label><input id="materials" type="number" min="0" step="0.01" placeholder="0,00"></div>
-<div class="field"><label for="labor">Mão de obra (R$)</label><input id="labor" type="number" min="0" step="0.01" placeholder="0,00"></div>
-<div class="field"><label for="extras">Outros custos — opcional (R$)</label><input id="extras" type="number" min="0" step="0.01" placeholder="0,00"></div>
-<div class="field"><label for="profit">Lucro desejado (%)</label><input id="profit" type="number" min="0" max="500" step="1" value="30"></div>
-</div><p class="hint">Inclua nos materiais os itens necessários, como ferro, acessórios, tinta e consumíveis. Some instalação e deslocamento em mão de obra ou outros custos, conforme seu controle.</p></div>
-<div class="actions"><button class="btn primary" type="button" id="calculate">CALCULAR ORÇAMENTO</button><button class="btn secondary" type="reset" id="clear">LIMPAR</button></div>
-</form>
+<div class="bg-glow"></div>
+<header>
+ <div class="head-inner">
+  <div class="brandline"><div class="mark">SG</div><div><div class="kicker">Atendimento e orçamento</div><div style="font-weight:800;letter-spacing:1.5px">SERRALHERIA</div></div></div>
+  <h1>Seu projeto.<br><span style="color:var(--gold)">Nosso trabalho.</span></h1>
+  <p>Portões, portas, calhas, coberturas, escadas e muito mais. Informe os detalhes, veja uma estimativa e envie sua solicitação pelo WhatsApp.</p>
+  <div class="pills"><span class="pill">✓ Projetos sob medida</span><span class="pill">✓ Atendimento direto</span><span class="pill">✓ Orçamento rápido</span></div>
+ </div>
+</header>
+<main>
+ <section>
+  <div class="section-head"><div class="step">01</div><h2>O que você precisa?</h2></div>
+  <label for="serv">Tipo de peça</label><select id="serv"></select>
+  <div id="normal">
+   <div class="grid">
+    <div><label id="l1" for="a">Largura (m)</label><input id="a" type="number" min="0" step=".01" placeholder="Ex.: 3"></div>
+    <div id="bwrap"><label id="l2" for="b">Altura (m)</label><input id="b" type="number" min="0" step=".01" placeholder="Ex.: 2"></div>
+   </div>
+   <p class="hint" id="measurehint">O cálculo estimado considera as medidas informadas.</p>
+   <label for="mat">Material</label><select id="mat"></select>
+   <label for="q">Quantidade</label><input id="q" type="number" min="1" step="1" value="1">
+   <div class="checks">
+    <label class="check" id="paintbox"><input id="paint" type="checkbox" checked><span>Incluir pintura no orçamento</span></label>
+    <label class="check hidden" id="motorbox"><input id="motor" type="checkbox"><span>Motor de automação</span></label>
+    <label class="check" id="instbox"><input id="inst" type="checkbox"><span>Incluir instalação no local</span></label>
+   </div>
+  </div>
+  <div id="consult" class="hidden">
+   <label for="desc">Descreva o serviço</label><textarea id="desc" rows="4" placeholder="Conte um pouco sobre o que precisa..."></textarea>
+   <p class="hint">Esse serviço precisa de avaliação. Enviaremos sua solicitação para a serralheria confirmar o valor.</p>
+  </div>
+ </section>
+ <section>
+  <div class="section-head"><div class="step">02</div><h2>Seus dados</h2></div>
+  <label for="nome">Nome</label><input id="nome" autocomplete="name" placeholder="Seu nome">
+  <label for="end">Bairro ou endereço da obra</label><input id="end" autocomplete="street-address" placeholder="Ex.: Taquara, Duque de Caxias">
+ </section>
+ <section class="summary">
+  <div class="section-head"><div class="step">03</div><h2>Seu orçamento</h2></div>
+  <div id="linhas">Informe as medidas para ver o preço.</div>
+  <div id="sg-ai" class="ai-panel">
+   <div class="ai-head"><span class="ai-orb">✦</span><div><strong>SG INTELIGÊNCIA DE PREÇOS</strong><small>Análise de referências de mercado do RJ</small></div><span class="ai-status">ATIVA</span></div>
+   <div id="ai-result" class="ai-result">Preencha as medidas para iniciar a análise.</div>
+   <div class="ai-foot">Estimativa baseada em referências públicas. Materiais, ferragens, espessura, desenho e condições da obra podem alterar o preço. Confirme os custos reais antes de fechar.</div>
+   <details class="ai-sources"><summary>Ver referências e metodologia</summary>
+    <p>Portões e grades instalados: faixa publicada de R$ 450 a R$ 900/m² (referência geral de mercado, 2026).</p>
+    <p>Mão de obra de portões/grades no RJ: R$ 195 a R$ 325/m²; corrimão/guarda-corpo: R$ 195 a R$ 325/m (referência de mão de obra, sem ferro).</p>
+    <p>Pintura de portão/grade no RJ: referência de R$ 33 a R$ 61/m² para mão de obra.</p>
+    <p><a href="https://www.orcamentou.com.br/orcamento-para-serralheiro" target="_blank" rel="noopener">Orçamentou — guia de preços 2026</a> · <a href="https://vistobra.com.br/precos/serralheria/rj" target="_blank" rel="noopener">Vistobra — serralheria RJ</a> · <a href="https://vistobra.com.br/precos/pintura/pintura-de-portao" target="_blank" rel="noopener">Vistobra — pintura</a></p>
+    <p class="ai-warning">As fontes usam escopos diferentes. O sistema não soma referências incompatíveis nem afirma conhecer o preço atual do fornecedor da SG.</p>
+   </details>
+  </div>
+  <div class="totalrow"><span>Total estimado</span><div class="total" id="tot">R$ 0,00</div></div>
+  <p class="notice">Valor estimado. O valor final é confirmado pela serralheria após conferir as medidas e os detalhes do projeto.</p>
+  <p id="err"></p>
+  <button id="send">Enviar orçamento pelo WhatsApp</button>
+  <button class="secondary" id="copy">Copiar texto do orçamento</button>
+ </section>
 </main>
-<aside class="card result">
-<div class="result-head"><h3>Resumo do orçamento</h3><span class="pill">SG SMART</span></div>
-<div class="pricebox"><small>VALOR RECOMENDADO AO CLIENTE</small><div class="price" id="finalPrice">R$ 0,00</div><small>Um único valor sugerido</small></div>
-<div class="breakdown">
-<div class="line"><span>Materiais</span><strong id="vMaterials">R$ 0,00</strong></div>
-<div class="line"><span>Mão de obra</span><strong id="vLabor">R$ 0,00</strong></div>
-<div class="line"><span>Outros custos</span><strong id="vExtras">R$ 0,00</strong></div>
-<div class="line"><span>Custo total</span><strong id="vCost">R$ 0,00</strong></div>
-<div class="line"><span>Lucro calculado</span><strong id="vProfit">R$ 0,00</strong></div>
-<div class="line total"><span>Preço final</span><strong id="vFinal">R$ 0,00</strong></div>
-</div>
-<div class="notice">O cálculo usa os valores informados por você: custo total + percentual de lucro. É uma estimativa de apoio, não uma pesquisa automática de preços de mercado nem uma avaliação técnica da obra. Confira os custos antes de enviar.</div>
-<button class="btn primary fullbtn" id="send" type="button">ENVIAR PELO WHATSAPP</button>
-<button class="btn secondary fullbtn" id="copy" type="button">COPIAR ORÇAMENTO</button><div class="toast" id="toast">Texto copiado!</div>
-</aside>
-</div>
-<footer class="footer">SERRALHERIA SG · “Serralheria SG segue realizando sonhos.”<br>WhatsApp: (21) 95951-3933</footer>
-</div>
+<footer><strong>Serralheria SG segue realizando sonhos.</strong><br>WhatsApp: (21) 95951-3933</footer>
 <script>
+const WA="5521959513933";
+const P={
+ "Portão de correr":[750,"m²",1,"motor"],"Portão de giro":[450,"m²",1,"motor"],
+ "Portão basculante":[500,"m²",1,"motor"],"Grade de proteção":[300,"m²"],
+ "Janela de ferro":[450,"m²"],"Porta de ferro":[600,"m²"],
+ "Corrimão":[300,"m"],"Escada metálica":[450,"degrau"],
+ "Calhas e rufos":[85,"m","fix"],"Terraço / cobertura com telha":[400,"m²","fix"],
+ "Estrutura metálica":null,"Árvore de Natal metálica":null,
+ "Reforma metálica em geral":null,"Outro serviço de serralheiro":null
+};
+const M={
+ "Ferro / metalon":1,
+ "Ferro chato":1.05,
+ "Ferro maciço":1.3,
+ "Tubo industrial":1.15,
+ "Chapa de aço carbono":1.1,
+ "Chapa galvanizada":1.25,
+ "Aço galvanizado":1.4,
+ "Aço inox":1.9,
+ "Alumínio":2.5,
+ "Tela moeda":1.2,
+ "Tela ondulada":1.15,
+ "Tela artística":1.25,
+ "Vidro com estrutura metálica":3,
+ "Madeira com estrutura metálica":1.8
+};
 const $=id=>document.getElementById(id);
-const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n||0);
-let quote={cost:0,profit:0,total:0};
-function val(id){return Math.max(0,Number($(id).value)||0)}
-function calculate(){
- const m=val('materials'),l=val('labor'),e=val('extras'),p=Math.min(500,val('profit'));
- const cost=m+l+e,profit=cost*p/100,total=cost+profit;
- quote={m,l,e,cost,profit,total,p};
- $('vMaterials').textContent=money(m);$('vLabor').textContent=money(l);$('vExtras').textContent=money(e);$('vCost').textContent=money(cost);$('vProfit').textContent=money(profit);$('vFinal').textContent=money(total);$('finalPrice').textContent=money(total);
+for(const x in P) $("serv").add(new Option(x,x));
+for(const x in M) $("mat").add(new Option(x,x));
+function money(x){return x.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+function isConsult(){return !P[$("serv").value];}
+function ui(){
+ const s=$("serv").value,c=P[s],z=isConsult();
+ $("normal").classList.toggle("hidden",z);
+ $("consult").classList.toggle("hidden",!z);
+ if(!z){
+  $("mat").parentElement.style.display=(s==="Calhas e rufos"||s.includes("Terraço"))?"none":"block";
+  $("motorbox").classList.toggle("hidden",!c[3]);
+  $("instbox").classList.remove("hidden");
+  $("paintbox").classList.remove("hidden");
+  $("l1").textContent=s==="Escada metálica"?"Número de degraus":(["Corrimão","Calhas e rufos"].includes(s)?"Comprimento (m)":"Largura (m)");
+  $("bwrap").classList.toggle("hidden",["Corrimão","Calhas e rufos","Escada metálica"].includes(s));
+  $("l2").textContent=s.includes("Terraço")?"Comprimento (m)":"Altura (m)";
+  $("q").disabled=s==="Escada metálica";
+  if(s==="Escada metálica")$("q").value=1;
+  $("measurehint").textContent=c[1]==="m²"?"Preço estimado por área (largura × altura).":"Informe a medida solicitada para calcular uma estimativa.";
+ }
+ calc();
 }
-function message(){
- calculate();
- const lines=['SERRALHERIA SG — ORÇAMENTO','Cliente: '+($('client').value||'Não informado'),'WhatsApp: '+($('phone').value||'Não informado'),'Endereço: '+($('address').value||'Não informado'),'Serviço: '+($('service').value||'Não informado'),'Descrição: '+($('description').value||'Não informada'),'','Materiais: '+money(quote.m),'Mão de obra: '+money(quote.l),'Outros custos: '+money(quote.e),'Custo total: '+money(quote.cost),'Lucro: '+quote.p+'% ('+money(quote.profit)+')','','VALOR TOTAL DO ORÇAMENTO: '+money(quote.total),'','Serralheria SG segue realizando sonhos.','WhatsApp: (21) 95951-3933'];
- return lines.join('\n');
+function calc(){
+ if(isConsult()){
+  $("linhas").textContent="Serviço sob consulta. Envie a descrição para receber uma avaliação.";
+  $("tot").textContent="Avaliação técnica";
+  $("ai-result").textContent="Este projeto exige levantamento de materiais, desenho, ferragens e tempo de fabricação. A SG deve avaliar antes de apresentar preço.";
+  return null;
+ }
+ const s=$("serv").value,c=P[s],a=+$("a").value,b=+$("b").value,q=+$("q").value||1;
+ if(!a||(["m²"].includes(c[1])&&!b)||q<1){
+  $("linhas").textContent="Preencha as medidas para analisar o orçamento.";
+  $("tot").textContent=money(0);
+  $("ai-result").textContent="Aguardando medidas e quantidade para comparar com as referências de mercado.";
+  return null;
+ }
+ const n=c[1]==="m²"?a*b:(c[1]==="degrau"?a:a);
+ const area=c[1]==="m²"?n:null;
+ const paint=$("paint").checked, motor=$("motor").checked, inst=$("inst").checked;
+ let low=null,high=null,unitLabel=c[1],basis="",confidence="Baixa",notes=[];
+ // Market ranges are only used where the cited source publishes a comparable scope.
+ if(["Portão de correr","Portão de giro","Portão basculante"].includes(s)){
+  low=450;high=900;unitLabel="m²";basis="Portão metálico pintado e instalado — referência geral publicada para 2026.";
+  confidence="Média";
+  if(!paint){low=Math.max(0,low-61);high=Math.max(0,high-33);notes.push("Pintura retirada como aproximação pela faixa de mão de obra publicada para pintura no RJ.");}
+  if(!inst)notes.push("A faixa de referência inclui instalação; solicite revisão manual se a SG não for instalar.");
+  if(motor)notes.push("Motor não incluído: o preço depende da marca, capacidade, acessórios e tipo de portão.");
+ } else if(s==="Grade de proteção"){
+  low=280;high=550;unitLabel="m²";basis="Grade de janela — referência geral publicada para 2026.";
+  confidence="Média";
+  if(paint)notes.push("A referência de grade não detalha claramente o sistema de pintura; confirme o acabamento.");
+  if(inst)notes.push("A referência não permite isolar o custo de instalação para este local.");
+ } else if(s==="Janela de ferro"){
+  low=280;high=550;unitLabel="m²";basis="Usada a faixa publicada para grade de janela como comparável aproximado, não como cotação específica de janela.";
+  confidence="Baixa";
+  notes.push("Comparável aproximado: confirme desenho, abertura, ferragens e instalação.");
+ } else if(s==="Corrimão"){
+  low=195;high=325;unitLabel="m";basis="Somente mão de obra de corrimão/guarda-corpo no RJ; não inclui o ferro.";
+  confidence="Baixa";
+  notes.push("O total com material não pode ser calculado sem lista de tubos, suportes, espessuras e acabamento.");
+ } else {
+  $("linhas").textContent="Não há referência pública comparável suficiente para calcular um preço final responsável para este serviço.";
+  $("tot").textContent="Sob avaliação";
+  $("ai-result").innerHTML="<b>Análise técnica necessária.</b><br>Para evitar um preço inventado, este tipo de serviço precisa de levantamento de materiais, ferragens, peso, horas de fabricação e condições de instalação.";
+  return null;
+ }
+ const qty= c[1]==="degrau"?1:q;
+ const totalLow=low*n*qty,totalHigh=high*n*qty,recommended=((low+high)/2)*n*qty;
+ let breakdown=`Referência média utilizada: ${money((low+high)/2)} por ${unitLabel}<br>Medida calculada: ${n.toFixed(2)} ${unitLabel}<br>Quantidade: ${qty}<br><b>Preço recomendado calculado: ${money(recommended)}</b>`;
+ if(motor)breakdown+="<br>Motor: não incluído na faixa; cotar modelo e capacidade.";
+ $("linhas").innerHTML=breakdown;
+ $("tot").textContent=money(recommended);
+ const recommendedBox=`<div class="recommended"><small>Valor único recomendado</small><strong>${money(recommended)}</strong></div>`;
+ $("ai-result").innerHTML=`<b>Resultado da análise · confiança ${confidence.toLowerCase()}</b>${recommendedBox}<div>${basis}</div>${notes.length?`<ul>${notes.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}<div>Material selecionado: ${$("mat").value}. O valor é uma estimativa de referência e deve ser conferido com os custos reais de compra, fabricação e instalação.</div>`;
+ return {s,c,a,b,q:qty,total:recommended,n,low:totalLow,high:totalHigh,basis,unitLabel};
 }
-$('calculate').addEventListener('click',calculate);
-['materials','labor','extras','profit'].forEach(id=>$(id).addEventListener('input',calculate));
-$('clear').addEventListener('click',()=>setTimeout(()=>{quote={cost:0,profit:0,total:0};calculate()},0));
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message());$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}catch(e){const t=document.createElement('textarea');t.value=message();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();$('toast').style.display='block'}});
-$('send').addEventListener('click',()=>{const text=encodeURIComponent(message());window.open('https://wa.me/?text='+text,'_blank')});
-calculate();
+function buildText(){
+ const d=calc(),name=$("nome").value.trim(),place=$("end").value.trim();
+ if(!name||!place){$("err").textContent="Informe seu nome e o bairro ou endereço da obra.";return null;}
+ if(isConsult()&&!$("desc").value.trim()){$("err").textContent="Descreva o serviço solicitado.";return null;}
+ if(!isConsult()&&!d){$("err").textContent="Informe todas as medidas necessárias.";return null;}
+ $("err").textContent="";
+ let t=`Olá! Gostaria de um orçamento da Serralheria SG.\n\nNome: ${name}\nLocal: ${place}\n`;
+ if(isConsult())t+=`Serviço: ${$("serv").value}\nDescrição: ${$("desc").value}\n\nPode avaliar e confirmar o valor, por favor?`;
+ else t+=`Peça: ${d.s}\nMedidas: ${d.a} × ${d.b||"-"} ${d.c[1]}\nMaterial: ${$("mat").value}\nQuantidade: ${d.q}\n\nValor recomendado: ${money(d.total)}\nReferência: ${d.basis}\n\nAtenção: estimativa preliminar, sujeita à conferência de materiais, ferragens, acabamento e instalação.\n\nPode confirmar o valor final e a data?`;
+ return t+"\n\nSerralheria SG segue realizando sonhos.";
+}
+$("serv").addEventListener("change",ui);
+document.querySelectorAll("input,select,textarea").forEach(e=>e.addEventListener("input",calc));
+$("send").onclick=()=>{const t=buildText();if(t)location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(t);};
+$("copy").onclick=async()=>{const t=buildText();if(!t)return;try{await navigator.clipboard.writeText(t);$("copy").textContent="Texto copiado!";setTimeout(()=>$("copy").textContent="Copiar texto do orçamento",2200);}catch(e){$("err").textContent="Não foi possível copiar neste navegador.";}}
+addEventListener("scroll",()=>{const max=document.documentElement.scrollHeight-innerHeight;document.documentElement.style.setProperty("--progress",(max>0?scrollY/max*100:0)+"%");},{passive:true});
+ui();
 </script>
-</body></html>
+</body>
+</html>
