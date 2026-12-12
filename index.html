@@ -107,7 +107,7 @@ footer strong{color:#d9b64c}
   </div>
   <div id="consult" class="hidden">
    <label for="desc">Descreva o serviço</label><textarea id="desc" rows="4" placeholder="Conte um pouco sobre o que precisa..."></textarea>
-   <p class="hint">Esse serviço precisa de avaliação. Enviaremos sua solicitação para a serralheria confirmar o valor.</p>
+   <p class="hint">Descreva o projeto para a serralheria preparar um orçamento personalizado.</p>
   </div>
  </section>
  <section>
@@ -130,8 +130,8 @@ footer strong{color:#d9b64c}
     <p class="ai-warning">As fontes usam escopos diferentes. O sistema não soma referências incompatíveis nem afirma conhecer o preço atual do fornecedor da SG.</p>
    </details>
   </div>
-  <div class="totalrow"><span>Total estimado</span><div class="total" id="tot">R$ 0,00</div></div>
-  <p class="notice">Valor estimado. O valor final é confirmado pela serralheria após conferir as medidas e os detalhes do projeto.</p>
+  <div class="totalrow"><span>Preço recomendado</span><div class="total" id="tot">R$ 0,00</div></div>
+  <p class="notice">O preço recomendado é calculado com as medidas e opções informadas. A Serralheria SG poderá ajustar o orçamento somente se a conferência técnica identificar materiais ou condições diferentes do informado.</p>
   <p id="err"></p>
   <button id="send">Enviar orçamento pelo WhatsApp</button>
   <button class="secondary" id="copy">Copiar texto do orçamento</button>
@@ -190,7 +190,7 @@ function ui(){
 }
 function calc(){
  if(isConsult()){
-  $("linhas").textContent="Serviço sob consulta. Envie a descrição para receber uma avaliação.";
+  $("linhas").textContent="Serviço personalizado. Envie a descrição para calcularmos seu orçamento.";
   $("tot").textContent="Avaliação técnica";
   $("ai-result").textContent="Este projeto exige levantamento de materiais, desenho, ferragens e tempo de fabricação. A SG deve avaliar antes de apresentar preço.";
   return null;
@@ -228,7 +228,7 @@ function calc(){
   notes.push("O total com material não pode ser calculado sem lista de tubos, suportes, espessuras e acabamento.");
  } else {
   $("linhas").textContent="Não há referência pública comparável suficiente para calcular um preço final responsável para este serviço.";
-  $("tot").textContent="Sob avaliação";
+  $("tot").textContent="Orçamento personalizado";
   $("ai-result").innerHTML="<b>Análise técnica necessária.</b><br>Para evitar um preço inventado, este tipo de serviço precisa de levantamento de materiais, ferragens, peso, horas de fabricação e condições de instalação.";
   return null;
  }
