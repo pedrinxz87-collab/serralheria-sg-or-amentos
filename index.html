@@ -63,9 +63,9 @@ button.secondary{background:#303b43;color:#f3f5f6;border:1px solid #53616a;box-s
 .ai-head{display:flex;align-items:center;gap:10px}.ai-orb{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#f2b70520;border:1px solid #f2b70588;color:var(--gold);font-size:20px}
 .ai-head strong{display:block;color:#ffe08a;font-size:12px;letter-spacing:1px}.ai-head small{display:block;color:#aeb9c0;font-size:11px;margin-top:3px}
 .ai-status{margin-left:auto;font-size:9px;letter-spacing:1px;color:#9ce0b2;border:1px solid #4e8a62;padding:5px 7px;border-radius:20px}
-.ai-result{font-size:13px;color:#e4e9ec;line-height:1.6;margin-top:13px}.ai-result .recommended{margin:12px 0;padding:15px;border:1px solid #b88c16;border-radius:10px;background:linear-gradient(135deg,#171d20,#302b1b)}
-.ai-result .recommended small{display:block;color:#c8b777;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800}
-.ai-result .recommended strong{display:block;color:#ffd84d;font:800 clamp(28px,7vw,38px) "Barlow Condensed",sans-serif;margin-top:4px}
+.ai-result{font-size:13px;color:#e4e9ec;line-height:1.6;margin-top:13px}.ai-result .range{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+.ai-result .range div{padding:9px 7px;border-radius:8px;background:#11181d;border:1px solid #41494d;text-align:center}
+.ai-result .range small{display:block;color:#9eabb2;font-size:10px}.ai-result .range b{display:block;color:#f6d56e;font:800 18px "Barlow Condensed",sans-serif;margin-top:3px}
 .ai-foot,.ai-warning{font-size:11px;color:#aeb9c0;line-height:1.5;margin:10px 0 0}.ai-sources{margin-top:11px;border-top:1px solid #4b4b37;padding-top:9px;font-size:11px;color:#b9c3c9}.ai-sources summary{color:#f3d77e;font-weight:700;cursor:pointer}.ai-sources p{line-height:1.5}.ai-sources a{color:#f3d77e}
 footer{text-align:center;color:#77848c;font-size:12px;padding:12px 15px 30px}
 footer strong{color:#d9b64c}
@@ -234,12 +234,12 @@ function calc(){
  }
  const qty= c[1]==="degrau"?1:q;
  const totalLow=low*n*qty,totalHigh=high*n*qty,recommended=((low+high)/2)*n*qty;
- let breakdown=`Referência média utilizada: ${money((low+high)/2)} por ${unitLabel}<br>Medida calculada: ${n.toFixed(2)} ${unitLabel}<br>Quantidade: ${qty}<br><b>Preço recomendado calculado: ${money(recommended)}</b>`;
+ const moneyShort=x=>money(x);
+ let breakdown=`Medida calculada: ${n.toFixed(2)} ${unitLabel}<br>Quantidade: ${qty}<br><b>Preço recomendado: ${money(recommended)}</b>`;
  if(motor)breakdown+="<br>Motor: não incluído na faixa; cotar modelo e capacidade.";
  $("linhas").innerHTML=breakdown;
  $("tot").textContent=money(recommended);
- const recommendedBox=`<div class="recommended"><small>Valor único recomendado</small><strong>${money(recommended)}</strong></div>`;
- $("ai-result").innerHTML=`<b>Resultado da análise · confiança ${confidence.toLowerCase()}</b>${recommendedBox}<div>${basis}</div>${notes.length?`<ul>${notes.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}<div>Material selecionado: ${$("mat").value}. O valor é uma estimativa de referência e deve ser conferido com os custos reais de compra, fabricação e instalação.</div>`;
+ $("ai-result").innerHTML=`<b>Preço recomendado pela análise: ${money(recommended)}</b><div>${basis}</div>${notes.length?`<ul>${notes.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}<div>Material selecionado: ${$("mat").value}. A seleção é registrada, mas não altera automaticamente o preço porque as fontes não publicam coeficientes confiáveis por liga, espessura e perfil.</div>`;
  return {s,c,a,b,q:qty,total:recommended,n,low:totalLow,high:totalHigh,basis,unitLabel};
 }
 function buildText(){
@@ -250,7 +250,7 @@ function buildText(){
  $("err").textContent="";
  let t=`Olá! Gostaria de um orçamento da Serralheria SG.\n\nNome: ${name}\nLocal: ${place}\n`;
  if(isConsult())t+=`Serviço: ${$("serv").value}\nDescrição: ${$("desc").value}\n\nPode avaliar e confirmar o valor, por favor?`;
- else t+=`Peça: ${d.s}\nMedidas: ${d.a} × ${d.b||"-"} ${d.c[1]}\nMaterial: ${$("mat").value}\nQuantidade: ${d.q}\n\nValor recomendado: ${money(d.total)}\nReferência: ${d.basis}\n\nAtenção: estimativa preliminar, sujeita à conferência de materiais, ferragens, acabamento e instalação.\n\nPode confirmar o valor final e a data?`;
+ else t+=`Peça: ${d.s}\nMedidas: ${d.a} × ${d.b||"-"} ${d.c[1]}\nMaterial: ${$("mat").value}\nQuantidade: ${d.q}\n\nPreço recomendado: ${money(d.total)}\nReferência: ${d.basis}\n\nAtenção: estimativa preliminar, sujeita à conferência de materiais, ferragens, acabamento e instalação.\n\nPode confirmar o valor final e a data?`;
  return t+"\n\nSerralheria SG segue realizando sonhos.";
 }
 $("serv").addEventListener("change",ui);
