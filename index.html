@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0c">
+<title>SERRALHERIA SG — ORÇAMENTOS</title>
+<style>
+:root{--bg:#090a0c;--panel:#111317;--panel2:#171a20;--gold:#e8b84c;--gold2:#f6d887;--muted:#a4a8b0;--line:rgba(232,184,76,.2);--white:#f5f5f2;--green:#32c982}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#29200e 0,transparent 36%),radial-gradient(ellipse at 100% 30%,#17191d 0,transparent 42%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:24px 16px 60px}.top{display:flex;align-items:center;gap:14px;margin:8px 0 30px}.logo{width:58px;height:58px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:25px;font-weight:900;letter-spacing:-2px;box-shadow:0 0 24px #e8b84c25}.brand small{color:var(--gold);letter-spacing:3px;font-weight:800;font-size:10px}.brand h1{font-size:19px;margin:1px 0 0;letter-spacing:1px}.hero{margin-bottom:24px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h2{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:9px 0 10px;max-width:720px}.hero p{color:var(--muted);margin:0;max-width:680px}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.card{background:linear-gradient(145deg,#17191eeb,#101216f5);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 45px #0006;backdrop-filter:blur(14px)}.card h3{font-size:17px;margin:0 0 17px}.section{margin-top:23px;padding-top:20px;border-top:1px solid #ffffff12}.section:first-of-type{margin-top:0;padding-top:0;border:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field.full{grid-column:1/-1}label{font-size:12px;color:#d8d9dc;font-weight:650}input,textarea,select{width:100%;background:#0b0d10;border:1px solid #30343c;color:var(--white);border-radius:11px;padding:13px 12px;font:inherit;outline:none;min-width:0}input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e8b84c18}textarea{min-height:88px;resize:vertical}.hint{font-size:11px;color:var(--muted);margin-top:-3px}.btn{border:0;border-radius:12px;padding:14px 17px;font:800 13px inherit;cursor:pointer;transition:.2s}.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130a}.secondary{background:#252932;color:#fff;border:1px solid #414650}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.result{position:sticky;top:15px;align-self:start}.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{font-size:10px;color:var(--gold);border:1px solid var(--line);padding:5px 9px;border-radius:99px;letter-spacing:1px}.pricebox{margin:17px 0;padding:22px 16px;text-align:center;border:1px solid #e8b84c50;border-radius:16px;background:radial-gradient(ellipse at center,#6e511b35,transparent 75%),#0c0e11}.pricebox small{color:var(--muted);display:block}.price{font-size:clamp(32px,6vw,44px);font-weight:900;color:var(--gold2);letter-spacing:-1px;margin:5px 0}.breakdown{display:grid;gap:11px;margin:18px 0}.line{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}.line strong{color:#eee;font-variant-numeric:tabular-nums}.line.total{border-top:1px solid #ffffff18;padding-top:12px;color:#fff;font-weight:800}.line.total strong{color:var(--gold2)}.notice{font-size:11px;color:var(--muted);background:#ffffff08;border-radius:10px;padding:11px;margin:15px 0}.fullbtn{width:100%;margin-top:9px}.footer{text-align:center;color:#737780;font-size:11px;margin:25px 0 0}.toast{display:none;color:var(--green);font-size:12px;margin-top:9px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.result{position:static;grid-row:1}.card{padding:18px}.top{margin-bottom:22px}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo">SG</div><div class="brand"><small>SERRALHERIA</small><h1>SG — ORÇAMENTOS</h1></div></header>
+<section class="hero"><div class="eyebrow">Central profissional de propostas</div><h2>Monte seu orçamento com clareza e agilidade.</h2><p>Informe os custos reais do serviço e gere um valor recomendado para apresentar ao cliente. Sem tabelas complicadas de medidas, metros ou unidades.</p></section>
+<div class="layout">
+<main class="card">
+<h3>Dados do orçamento</h3>
+<form id="quoteForm">
+<div class="section">
+<div class="grid">
+<div class="field"><label for="client">Nome do cliente</label><input id="client" placeholder="Nome completo"></div>
+<div class="field"><label for="phone">WhatsApp do cliente</label><input id="phone" inputmode="tel" placeholder="(21) 99999-9999"></div>
+<div class="field full"><label for="address">Endereço da obra</label><input id="address" placeholder="Rua, bairro e cidade"></div>
+<div class="field full"><label for="service">Tipo de serviço</label><select id="service"><option value="">Selecione o serviço</option><option>Portão de ferro</option><option>Grades e janelas</option><option>Estrutura metálica</option><option>Corrimão ou escada</option><option>Porta de aço</option><option>Cobertura ou telhado</option><option>Calhas e rufos</option><option>Solda ou reparo</option><option>Projeto sob medida</option><option>Outro serviço</option></select></div>
+<div class="field full"><label for="description">Descrição do que será feito</label><textarea id="description" placeholder="Descreva o serviço, acabamento, pintura, instalação e detalhes combinados..."></textarea></div>
+</div>
+</div>
+<div class="section"><h3>Custos do serviço</h3><div class="grid">
+<div class="field"><label for="materials">Materiais (R$)</label><input id="materials" type="number" min="0" step="0.01" placeholder="0,00"></div>
+<div class="field"><label for="labor">Mão de obra (R$)</label><input id="labor" type="number" min="0" step="0.01" placeholder="0,00"></div>
+<div class="field"><label for="extras">Outros custos — opcional (R$)</label><input id="extras" type="number" min="0" step="0.01" placeholder="0,00"></div>
+<div class="field"><label for="profit">Lucro desejado (%)</label><input id="profit" type="number" min="0" max="500" step="1" value="30"></div>
+</div><p class="hint">Inclua nos materiais os itens necessários, como ferro, acessórios, tinta e consumíveis. Some instalação e deslocamento em mão de obra ou outros custos, conforme seu controle.</p></div>
+<div class="actions"><button class="btn primary" type="button" id="calculate">CALCULAR ORÇAMENTO</button><button class="btn secondary" type="reset" id="clear">LIMPAR</button></div>
+</form>
+</main>
+<aside class="card result">
+<div class="result-head"><h3>Resumo do orçamento</h3><span class="pill">SG SMART</span></div>
+<div class="pricebox"><small>VALOR RECOMENDADO AO CLIENTE</small><div class="price" id="finalPrice">R$ 0,00</div><small>Um único valor sugerido</small></div>
+<div class="breakdown">
+<div class="line"><span>Materiais</span><strong id="vMaterials">R$ 0,00</strong></div>
+<div class="line"><span>Mão de obra</span><strong id="vLabor">R$ 0,00</strong></div>
+<div class="line"><span>Outros custos</span><strong id="vExtras">R$ 0,00</strong></div>
+<div class="line"><span>Custo total</span><strong id="vCost">R$ 0,00</strong></div>
+<div class="line"><span>Lucro calculado</span><strong id="vProfit">R$ 0,00</strong></div>
+<div class="line total"><span>Preço final</span><strong id="vFinal">R$ 0,00</strong></div>
+</div>
+<div class="notice">O cálculo usa os valores informados por você: custo total + percentual de lucro. É uma estimativa de apoio, não uma pesquisa automática de preços de mercado nem uma avaliação técnica da obra. Confira os custos antes de enviar.</div>
+<button class="btn primary fullbtn" id="send" type="button">ENVIAR PELO WHATSAPP</button>
+<button class="btn secondary fullbtn" id="copy" type="button">COPIAR ORÇAMENTO</button><div class="toast" id="toast">Texto copiado!</div>
+</aside>
+</div>
+<footer class="footer">SERRALHERIA SG · “Serralheria SG segue realizando sonhos.”<br>WhatsApp: (21) 95951-3933</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n||0);
+let quote={cost:0,profit:0,total:0};
+function val(id){return Math.max(0,Number($(id).value)||0)}
+function calculate(){
+ const m=val('materials'),l=val('labor'),e=val('extras'),p=Math.min(500,val('profit'));
+ const cost=m+l+e,profit=cost*p/100,total=cost+profit;
+ quote={m,l,e,cost,profit,total,p};
+ $('vMaterials').textContent=money(m);$('vLabor').textContent=money(l);$('vExtras').textContent=money(e);$('vCost').textContent=money(cost);$('vProfit').textContent=money(profit);$('vFinal').textContent=money(total);$('finalPrice').textContent=money(total);
+}
+function message(){
+ calculate();
+ const lines=['SERRALHERIA SG — ORÇAMENTO','Cliente: '+($('client').value||'Não informado'),'WhatsApp: '+($('phone').value||'Não informado'),'Endereço: '+($('address').value||'Não informado'),'Serviço: '+($('service').value||'Não informado'),'Descrição: '+($('description').value||'Não informada'),'','Materiais: '+money(quote.m),'Mão de obra: '+money(quote.l),'Outros custos: '+money(quote.e),'Custo total: '+money(quote.cost),'Lucro: '+quote.p+'% ('+money(quote.profit)+')','','VALOR TOTAL DO ORÇAMENTO: '+money(quote.total),'','Serralheria SG segue realizando sonhos.','WhatsApp: (21) 95951-3933'];
+ return lines.join('\n');
+}
+$('calculate').addEventListener('click',calculate);
+['materials','labor','extras','profit'].forEach(id=>$(id).addEventListener('input',calculate));
+$('clear').addEventListener('click',()=>setTimeout(()=>{quote={cost:0,profit:0,total:0};calculate()},0));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message());$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}catch(e){const t=document.createElement('textarea');t.value=message();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();$('toast').style.display='block'}});
+$('send').addEventListener('click',()=>{const text=encodeURIComponent(message());window.open('https://wa.me/?text='+text,'_blank')});
+calculate();
+</script>
+</body></html>
