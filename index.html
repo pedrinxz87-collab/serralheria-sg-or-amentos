@@ -98,7 +98,7 @@ footer strong{color:#d9b64c}
    </div>
    <p class="hint" id="measurehint">O cálculo estimado considera as medidas informadas.</p>
    <label for="mat">Material</label><select id="mat"></select>
-   <label for="q">Quantidade</label><input id="q" type="number" min="1" step="1" value="1">
+   
    <div class="checks">
     <label class="check" id="paintbox"><input id="paint" type="checkbox" checked><span>Incluir pintura no orçamento</span></label>
     <label class="check hidden" id="motorbox"><input id="motor" type="checkbox"><span>Motor de automação</span></label>
@@ -117,9 +117,9 @@ footer strong{color:#d9b64c}
  </section>
  <section class="summary">
   <div class="section-head"><div class="step">03</div><h2>Seu orçamento</h2></div>
-  <div id="linhas">Informe as medidas para ver o preço.</div>
+  <div id="linhas">Informe as medidas para ver a estimativa.</div>
   <div id="sg-ai" class="ai-panel">
-   <div class="ai-head"><span class="ai-orb">✦</span><div><strong>SG INTELIGÊNCIA DE PREÇOS</strong><small>Análise de referências de mercado do RJ</small></div><span class="ai-status">ATIVA</span></div>
+   <div class="ai-head"><span class="ai-orb">✦</span><div><strong>ESTIMATIVA DE REFERÊNCIA</strong><small>Cálculo preliminar — sujeito à confirmação técnica</small></div><span class="ai-status">ATIVA</span></div>
    <div id="ai-result" class="ai-result">Preencha as medidas para iniciar a análise.</div>
    <div class="ai-foot">Estimativa baseada em referências públicas. Materiais, ferragens, espessura, desenho e condições da obra podem alterar o preço. Confirme os custos reais antes de fechar.</div>
    <details class="ai-sources"><summary>Ver referências e metodologia</summary>
@@ -130,8 +130,8 @@ footer strong{color:#d9b64c}
     <p class="ai-warning">As fontes usam escopos diferentes. O sistema não soma referências incompatíveis nem afirma conhecer o preço atual do fornecedor da SG.</p>
    </details>
   </div>
-  <div class="totalrow"><span>Preço recomendado</span><div class="total" id="tot">R$ 0,00</div></div>
-  <p class="notice">O preço recomendado é calculado com as medidas e opções informadas. A Serralheria SG poderá ajustar o orçamento somente se a conferência técnica identificar materiais ou condições diferentes do informado.</p>
+  <div class="totalrow"><span>Estimativa preliminar</span><div class="total" id="tot">R$ 0,00</div></div>
+  <p class="notice">A estimativa é preliminar. Pintura e instalação serão confirmadas pela Serralheria SG e incluídas no orçamento final conforme o serviço, os materiais e as condições do local.</p>
   <p id="err"></p>
   <button id="send">Enviar orçamento pelo WhatsApp</button>
   <button class="secondary" id="copy">Copiar texto do orçamento</button>
@@ -145,9 +145,9 @@ const P={
  "Portão basculante":[500,"m²",1,"motor"],"Grade de proteção":[300,"m²"],
  "Janela de ferro":[450,"m²"],"Porta de ferro":[600,"m²"],
  "Corrimão":[300,"m"],"Escada metálica":[450,"degrau"],
- "Calhas e rufos":[85,"m","fix"],"Terraço / cobertura com telha":[400,"m²","fix"],
- "Estrutura metálica":null,"Árvore de Natal metálica":null,
- "Reforma metálica em geral":null,"Outro serviço de serralheiro":null
+ "Calhas":[85,"m","fix"],"Rufos":[85,"m","fix"],"Coberturas e telhados":[400,"m²","fix"],
+ "Estruturas metálicas":null,"Portas de aço":null,"Projetos sob medida":null,
+ "Soldas e reparos":null,"Reforma metálica em geral":null,"Outro serviço de serralheria":null
 };
 const M={
  "Ferro / metalon":1,
@@ -175,15 +175,14 @@ function ui(){
  $("normal").classList.toggle("hidden",z);
  $("consult").classList.toggle("hidden",!z);
  if(!z){
-  $("mat").parentElement.style.display=(s==="Calhas e rufos"||s.includes("Terraço"))?"none":"block";
+  $("mat").parentElement.style.display=(s==="Calhas e rufos"||s.includes("Coberturas"))?"none":"block";
   $("motorbox").classList.toggle("hidden",!c[3]);
   $("instbox").classList.remove("hidden");
   $("paintbox").classList.remove("hidden");
-  $("l1").textContent=s==="Escada metálica"?"Número de degraus":(["Corrimão","Calhas e rufos"].includes(s)?"Comprimento (m)":"Largura (m)");
-  $("bwrap").classList.toggle("hidden",["Corrimão","Calhas e rufos","Escada metálica"].includes(s));
+  $("l1").textContent=s==="Escada metálica"?"Número de degraus":(["Corrimão","Calhas","Rufos"].includes(s)?"Comprimento (m)":"Largura (m)");
+  $("bwrap").classList.toggle("hidden",["Corrimão","Calhas","Rufos","Escada metálica"].includes(s));
   $("l2").textContent=s.includes("Terraço")?"Comprimento (m)":"Altura (m)";
-  $("q").disabled=s==="Escada metálica";
-  if(s==="Escada metálica")$("q").value=1;
+  
   $("measurehint").textContent=c[1]==="m²"?"Preço estimado por área (largura × altura).":"Informe a medida solicitada para calcular uma estimativa.";
  }
  calc();
@@ -195,11 +194,11 @@ function calc(){
   $("ai-result").textContent="Este projeto exige levantamento de materiais, desenho, ferragens e tempo de fabricação. A SG deve avaliar antes de apresentar preço.";
   return null;
  }
- const s=$("serv").value,c=P[s],a=+$("a").value,b=+$("b").value,q=+$("q").value||1;
- if(!a||(["m²"].includes(c[1])&&!b)||q<1){
+ const s=$("serv").value,c=P[s],a=+$("a").value,b=+$("b").value,q=1;
+ if(!a||(["m²"].includes(c[1])&&!b)){
   $("linhas").textContent="Preencha as medidas para analisar o orçamento.";
   $("tot").textContent=money(0);
-  $("ai-result").textContent="Aguardando medidas e quantidade para comparar com as referências de mercado.";
+  $("ai-result").textContent="Aguardando medidas para calcular a estimativa.";
   return null;
  }
  const n=c[1]==="m²"?a*b:(c[1]==="degrau"?a:a);
@@ -211,7 +210,7 @@ function calc(){
   low=450;high=900;unitLabel="m²";basis="Portão metálico pintado e instalado — referência geral publicada para 2026.";
   confidence="Média";
   if(!paint){low=Math.max(0,low-61);high=Math.max(0,high-33);notes.push("Pintura retirada como aproximação pela faixa de mão de obra publicada para pintura no RJ.");}
-  if(!inst)notes.push("A faixa de referência inclui instalação; solicite revisão manual se a SG não for instalar.");
+  if(!inst)notes.push("Instalação não solicitada pelo cliente.");
   if(motor)notes.push("Motor não incluído: o preço depende da marca, capacidade, acessórios e tipo de portão.");
  } else if(s==="Grade de proteção"){
   low=280;high=550;unitLabel="m²";basis="Grade de janela — referência geral publicada para 2026.";
@@ -232,14 +231,14 @@ function calc(){
   $("ai-result").innerHTML="<b>Análise técnica necessária.</b><br>Para evitar um preço inventado, este tipo de serviço precisa de levantamento de materiais, ferragens, peso, horas de fabricação e condições de instalação.";
   return null;
  }
- const qty= c[1]==="degrau"?1:q;
+ const qty=1;
  const totalLow=low*n*qty,totalHigh=high*n*qty,recommended=((low+high)/2)*n*qty;
  const moneyShort=x=>money(x);
- let breakdown=`Medida calculada: ${n.toFixed(2)} ${unitLabel}<br>Quantidade: ${qty}<br><b>Preço recomendado: ${money(recommended)}</b>`;
+ let breakdown=`Medida calculada: ${n.toFixed(2)} ${unitLabel}<br><b>Preço recomendado: ${money(recommended)}</b>`;
  if(motor)breakdown+="<br>Motor: não incluído na faixa; cotar modelo e capacidade.";
  $("linhas").innerHTML=breakdown;
  $("tot").textContent=money(recommended);
- $("ai-result").innerHTML=`<b>Preço recomendado pela análise: ${money(recommended)}</b><div>${basis}</div>${notes.length?`<ul>${notes.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}<div>Material selecionado: ${$("mat").value}. A seleção é registrada, mas não altera automaticamente o preço porque as fontes não publicam coeficientes confiáveis por liga, espessura e perfil.</div>`;
+ $("ai-result").innerHTML=`<b>Estimativa de referência: ${money(recommended)}</b><div>${basis}</div>${notes.length?`<ul>${notes.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}<div>Material selecionado: ${$("mat").value}. A seleção é registrada, mas não altera automaticamente o preço porque as fontes não publicam coeficientes confiáveis por liga, espessura e perfil.</div>`;
  return {s,c,a,b,q:qty,total:recommended,n,low:totalLow,high:totalHigh,basis,unitLabel};
 }
 function buildText(){
@@ -250,7 +249,7 @@ function buildText(){
  $("err").textContent="";
  let t=`Olá! Gostaria de um orçamento da Serralheria SG.\n\nNome: ${name}\nLocal: ${place}\n`;
  if(isConsult())t+=`Serviço: ${$("serv").value}\nDescrição: ${$("desc").value}\n\nPode avaliar e confirmar o valor, por favor?`;
- else t+=`Peça: ${d.s}\nMedidas: ${d.a} × ${d.b||"-"} ${d.c[1]}\nMaterial: ${$("mat").value}\nQuantidade: ${d.q}\n\nPreço recomendado: ${money(d.total)}\nReferência: ${d.basis}\n\nAtenção: estimativa preliminar, sujeita à conferência de materiais, ferragens, acabamento e instalação.\n\nPode confirmar o valor final e a data?`;
+ else t+=`Peça: ${d.s}\nMedidas: ${d.a} × ${d.b||"-"} ${d.c[1]}\nMaterial: ${$("mat").value}\n\nPreço recomendado: ${money(d.total)}\nReferência: ${d.basis}\n\nAtenção: estimativa preliminar, sujeita à conferência de materiais, ferragens, acabamento e instalação.\n\nPode confirmar o valor final e a data?`;
  return t+"\n\nSerralheria SG segue realizando sonhos.";
 }
 $("serv").addEventListener("change",ui);
