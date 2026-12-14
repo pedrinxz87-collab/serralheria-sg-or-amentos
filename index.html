@@ -102,7 +102,7 @@ footer strong{color:#d9b64c}
    <div class="checks">
     <label class="check" id="paintbox"><input id="paint" type="checkbox" checked><span>Incluir pintura no orçamento</span></label>
     <label class="check hidden" id="motorbox"><input id="motor" type="checkbox"><span>Motor de automação</span></label>
-    <label class="check" id="instbox"><input id="inst" type="checkbox"><span>Incluir instalação no local</span></label>
+    <label class="check" id="instbox"><input id="inst" type="checkbox" checked><span>Incluir instalação no local</span></label>
    </div>
   </div>
   <div id="consult" class="hidden">
@@ -175,7 +175,7 @@ function ui(){
  $("normal").classList.toggle("hidden",z);
  $("consult").classList.toggle("hidden",!z);
  if(!z){
-  $("mat").parentElement.style.display=(s==="Calhas e rufos"||s.includes("Coberturas"))?"none":"block";
+  $("mat").parentElement.style.display=(["Calhas","Rufos"].includes(s)||s.includes("Coberturas"))?"none":"block";
   $("motorbox").classList.toggle("hidden",!c[3]);
   $("instbox").classList.remove("hidden");
   $("paintbox").classList.remove("hidden");
